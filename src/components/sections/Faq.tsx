@@ -8,9 +8,12 @@ const QA = FAQS;
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
+  const [h, setH] = useState(1);
   const inner = useRef<HTMLParagraphElement>(null);
-  const toggle = () => setOpen((o) => !o);
-  const h = open ? (inner.current?.offsetHeight ?? 0) + 16 : 1;
+  const toggle = () => {
+    setH(open ? 1 : (inner.current?.offsetHeight ?? 0) + 16);
+    setOpen(!open);
+  };
   return (
     <div
       className={`faq-item ${open ? "is-open" : ""}`}

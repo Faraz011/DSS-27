@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clamp, easeInOutCubic, prefersReducedMotion, seededRandom, whenPreloaderDone } from "@/lib/motion";
 import { HERO_NOTEBOOK as NB } from "@/content/site";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /* Hero panel: a looping "notebook" in three scenes, drawn in the template's pixel style.
    1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters. */
@@ -118,6 +119,7 @@ export default function HeroNotebook() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState(0);
   const [typed, setTyped] = useState(0);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const area = areaRef.current;
@@ -307,7 +309,6 @@ export default function HeroNotebook() {
     }
 
     if (prefersReducedMotion()) {
-      setTyped(NB.scenes[0].prompt.length);
       t = 99;
       draw();
       return () => ro.disconnect();
@@ -365,7 +366,7 @@ export default function HeroNotebook() {
     <div aria-hidden="true" className="terminal" style={{ gap: 20 }}>
       <div className="terminal-prompt" style={{ color: C.ink }}>
         <span style={{ color: C.blue }}>{"> "}</span>
-        {prompt.slice(0, typed)}
+        {reduced ? prompt : prompt.slice(0, typed)}
         <span className="terminal-cursor" style={{ background: C.lime, border: `1.5px solid ${C.ink}` }} />
       </div>
       <div ref={areaRef} className="terminal-area">

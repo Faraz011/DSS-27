@@ -304,13 +304,6 @@ export default function ToolsNetwork() {
       const off = 0.55 + asm + Math.max(0.2, P.hold);
       return { t0: clock, x: spot.x, y: spot.y, set: new Set(group.map((n) => n.app)), off, end: off + asm * 0.7 + 0.25 + 0.35 };
     };
-    const roam = (t: number): Pt => {
-      const k = 0.22 * Math.max(0.05, P.speed);
-      const gap = Math.max(40, P.gridGap);
-      const ax = Math.max(0, W / 2 - gap * 0.8);
-      const ay = Math.max(0, H / 2 - gap * 0.7);
-      return { x: W / 2 + ax * Math.sin(t * k), y: H / 2 + ay * Math.sin(t * k * 1.53 + 1.1) };
-    };
 
     function frame(now: number) {
       if (animate && !visible) {

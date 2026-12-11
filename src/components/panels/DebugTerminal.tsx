@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, seededRandom } from "@/lib/motion";
 import { DEBUG_TERMINAL as DT } from "@/content/site";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /* Portrait code panel: types a task, scans the code, finds the bad line (orange),
    patches it (lime) and reports the result. Replaces the template's terminal video. */
@@ -52,6 +53,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [run, setRun] = useState(0);
   const [typed, setTyped] = useState(0);
+  const reduced = useReducedMotion();
   const [fontSize, setFontSize] = useState(18);
 
   useEffect(() => {
@@ -181,7 +183,6 @@ export default function DebugTerminal({ className }: { className?: string }) {
     ro.observe(box);
 
     if (prefersReducedMotion()) {
-      setTyped(DT.runs[0].prompt.length);
       t = 999;
       end = Infinity;
       draw();
@@ -229,7 +230,7 @@ export default function DebugTerminal({ className }: { className?: string }) {
       <canvas ref={canvasRef} className="live-canvas" />
       <p className="debug-prompt" style={{ fontSize }}>
         <span style={{ color: C.blue }}>{"> "}</span>
-        {DT.runs[run].prompt.slice(0, typed)}
+        {reduced ? DT.runs[run].prompt : DT.runs[run].prompt.slice(0, typed)}
         <span className="terminal-cursor" style={{ background: C.lime, border: `1.5px solid ${C.ink}` }} />
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { usePixelFill } from "@/hooks/usePixelFill";
 import { PARTNERS } from "@/content/site";
 
@@ -88,15 +88,25 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
   const items = loops ? [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS] : LOGOS;
   const home = loops ? count : 0;
   const [index, setIndex] = useState(home);
-  const [animate, setAnimate] = useState(true);
+  const [animate, setAnimate] = useState(false);
+  // Jump back to the home slot without animating when the layout changes.
+  const resetKey = `${count}|${per}|${loops}|${home}`;
+  const [lastReset, setLastReset] = useState(resetKey);
+  if (lastReset !== resetKey) {
+    setLastReset(resetKey);
+    setAnimate(false);
+    setIndex(home);
+  }
   const indexRef = useRef(index);
-  indexRef.current = index;
   const drag = useRef({ active: false, startX: 0, startY: 0, dx: 0 });
   const [dragX, setDragX] = useState(0);
   const cellRef = useRef(cell);
-  cellRef.current = cell;
   const loopsRef = useRef(loops);
-  loopsRef.current = loops;
+  useLayoutEffect(() => {
+    indexRef.current = index;
+    cellRef.current = cell;
+    loopsRef.current = loops;
+  });
 
   useEffect(() => {
     const el = viewport.current;
@@ -107,11 +117,6 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-
-  useEffect(() => {
-    setAnimate(false);
-    setIndex(home);
-  }, [count, per, loops, home]);
 
   const move = (n: number) => {
     if (!loops || n === 0) return;
@@ -257,6 +262,8 @@ export default function PartnerCarousel({ frameRight = true }: { frameRight?: bo
                   pointerEvents: "none",
                 }}
               >
+                {/* Logos are small SVGs sized by CSS; next/image adds nothing here. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={logo.src} alt={logo.name} draggable={false} style={{ maxWidth: "70%", maxHeight: C.rowHeight * 0.5, objectFit: "contain" }} />
               </div>
               <div style={{ flex: "0 0 1px", alignSelf: "stretch", boxSizing: "border-box", borderLeft: `1px dashed ${C.divider}`, pointerEvents: "none" }} />

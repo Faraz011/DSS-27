@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from "react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /*
  * Tonal pixel stage behind each use-case panel: a mosaic of tinted/shaded
@@ -129,7 +130,7 @@ export default function PixelBackdrop(p: BackdropProps) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [visible, setVisible] = useState(true);
-  const [reduced, setReduced] = useState(false);
+  const reduced = useReducedMotion();
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -150,13 +151,6 @@ export default function PixelBackdrop(p: BackdropProps) {
     const io = new IntersectionObserver((e) => setVisible(e[0]?.isIntersecting ?? true), { rootMargin: "100px 0px" });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
   }, []);
 
   const V = size.w;
@@ -223,7 +217,12 @@ export default function PixelBackdrop(p: BackdropProps) {
   }, [grid, seed, variation, plateTone, iconTileTone, iconNames]);
 
   const [twinkled, setTwinkled] = useState<Record<number, number>>({});
-  useEffect(() => setTwinkled({}), [layout]);
+  // Clear the twinkles whenever the cell layout changes.
+  const [twinkleLayout, setTwinkleLayout] = useState(layout);
+  if (twinkleLayout !== layout) {
+    setTwinkleLayout(layout);
+    setTwinkled({});
+  }
   const twinkleOn = twinkle > 0 && visible && !reduced;
   useEffect(() => {
     if (!twinkleOn || !layout.cells.length) return;

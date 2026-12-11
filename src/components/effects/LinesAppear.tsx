@@ -29,7 +29,6 @@ export default function LinesAppear({ text, className }: { text: string; classNa
     document.fonts?.ready.then(measure);
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
   return (

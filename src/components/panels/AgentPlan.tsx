@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { clamp, easeInOutCubic, prefersReducedMotion } from "@/lib/motion";
 import { AGENT_PLAN as AP } from "@/content/site";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /* Planning-agent scene: a question is typed and sent, a four-step plan appears, then the
    pixel cursor works through each step with its tool (dataset → notebook → model → dashboard).
@@ -86,6 +87,7 @@ export default function AgentPlan({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [state, setState] = useState({ run: 0, t: 0 });
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const box = boxRef.current;
@@ -94,10 +96,7 @@ export default function AgentPlan({ className }: { className?: string }) {
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(box);
-    if (prefersReducedMotion()) {
-      setState({ run: 0, t: timeline(0).reviewEnd + 0.1 });
-      return () => ro.disconnect();
-    }
+    if (prefersReducedMotion()) return () => ro.disconnect();
     let raf = 0;
     let last = 0;
     let run = 0;
@@ -136,7 +135,8 @@ export default function AgentPlan({ className }: { className?: string }) {
     };
   }, []);
 
-  const { run, t } = state;
+  // Reduced motion: hold the finished first run instead of animating.
+  const { run, t } = reduced ? { run: 0, t: timeline(0).reviewEnd + 0.1 } : state;
   const r = AP.runs[run];
   const tl = timeline(run);
   const typed = Math.min(r.prompt.length, Math.floor(t * T.typeCps));

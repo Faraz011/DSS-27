@@ -271,7 +271,7 @@ export function attachTextMorph(el: HTMLElement, opt: MorphOptions) {
     }
   };
 
-  let rects: DOMRect[] = [];
+  const rects: DOMRect[] = [];
   let X = new Float64Array();
   let Y = new Float64Array();
   let E = new Float64Array();
