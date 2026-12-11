@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { clamp, easeInOutCubic, prefersReducedMotion } from "../lib/motion";
-import { AGENT_PLAN as AP } from "../content";
+import { clamp, easeInOutCubic, prefersReducedMotion } from "@/lib/motion";
+import { AGENT_PLAN as AP } from "@/content/site";
 
 /* Planning-agent scene: a question is typed and sent, a four-step plan appears, then the
    pixel cursor works through each step with its tool (dataset → notebook → model → dashboard).

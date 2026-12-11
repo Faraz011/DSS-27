@@ -6,6 +6,8 @@ export const SITE = {
   short: "DSS'27",
   org: "Society for Data Science (SDS), BIT Mesra",
   title: "Data Science Summit '27 — SDS, BIT Mesra",
+  description:
+    "Three days of talks, workshops and competitions on data, machine learning and AI, hosted by the Society for Data Science, BIT Mesra.",
 };
 
 /* ---------- Nav ---------- */

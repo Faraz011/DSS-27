@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useInViewOnce } from "./Reveal";
+import { useInViewOnce } from "@/components/effects/Reveal";
 
 /* Framer "appear by line" text effect: each rendered line fades up out of a 10px blur,
    lines staggered by 50ms, once the whole block is in view. */

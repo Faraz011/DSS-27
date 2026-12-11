@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { clamp, easeInOutCubic, prefersReducedMotion, seededRandom, whenPreloaderDone } from "../lib/motion";
-import { HERO_NOTEBOOK as NB } from "../content";
+import { clamp, easeInOutCubic, prefersReducedMotion, seededRandom, whenPreloaderDone } from "@/lib/motion";
+import { HERO_NOTEBOOK as NB } from "@/content/site";
 
 /* Hero panel: a looping "notebook" in three scenes, drawn in the template's pixel style.
    1. load a dataset (rows stream in)  2. train a model (loss curves)  3. k-means clusters. */

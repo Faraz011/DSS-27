@@ -1,6 +1,6 @@
-import { WordsAppear } from "./Reveal";
-import LinesAppear from "./LinesAppear";
-import { TESTIMONIALS, TESTIMONIALS_TITLE } from "../content";
+import { WordsAppear } from "@/components/effects/Reveal";
+import LinesAppear from "@/components/effects/LinesAppear";
+import { TESTIMONIALS, TESTIMONIALS_TITLE } from "@/content/site";
 
 const img = (id: string) => `https://framerusercontent.com/images/${id}.png?width=1024&height=1024`;
 const srcSet = (id: string) => `https://framerusercontent.com/images/${id}.png?scale-down-to=512&width=1024&height=1024 512w, ${img(id)} 1024w`;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { usePixelFill } from "../lib/usePixelFill";
-import { PARTNERS } from "../content";
+import { usePixelFill } from "@/hooks/usePixelFill";
+import { PARTNERS } from "@/content/site";
 
 /* "Trusted by" logo strip with pixel-hover arrow buttons and drag/swipe. */
 const LOGOS = [
@@ -76,7 +76,7 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
   );
 }
 
-export default function ClientsCarousel({ frameRight = true }: { frameRight?: boolean }) {
+export default function PartnerCarousel({ frameRight = true }: { frameRight?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const count = LOGOS.length;

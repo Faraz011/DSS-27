@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import PixelBackdrop, { type BackdropProps } from "./PixelBackdrop";
-import PixelHover from "./PixelHover";
-import { DrawLine, WordsAppear } from "./Reveal";
-import { EVENTS, EVENTS_SECTION } from "../content";
+import PixelBackdrop, { type BackdropProps } from "@/components/panels/PixelBackdrop";
+import PixelHover from "@/components/effects/PixelHover";
+import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
+import { EVENTS, EVENTS_SECTION } from "@/content/site";
 
 const BLUE = "#3b5bd9";
 const YELLOW = "#f5c518";
@@ -147,7 +147,7 @@ function CaseLink({ c, active }: { c: Case; active: boolean }) {
   );
 }
 
-export default function UseCases() {
+export default function Events() {
   const refs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
 

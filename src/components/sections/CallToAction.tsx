@@ -1,8 +1,8 @@
-import PixelHover from "./PixelHover";
-import { WordsAppear } from "./Reveal";
-import { CTA } from "../content";
+import PixelHover from "@/components/effects/PixelHover";
+import { WordsAppear } from "@/components/effects/Reveal";
+import { CTA } from "@/content/site";
 
-export default function CtaSection() {
+export default function CallToAction() {
   return (
     <section className="cta-sec">
       <div className="dots" aria-hidden="true" />

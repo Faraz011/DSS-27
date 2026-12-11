@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { clamp, prefersReducedMotion, seededRandom } from "../lib/motion";
-import { DEBUG_TERMINAL as DT } from "../content";
+import { clamp, prefersReducedMotion, seededRandom } from "@/lib/motion";
+import { DEBUG_TERMINAL as DT } from "@/content/site";
 
 /* Portrait code panel: types a task, scans the code, finds the bad line (orange),
    patches it (lime) and reports the result. Replaces the template's terminal video. */

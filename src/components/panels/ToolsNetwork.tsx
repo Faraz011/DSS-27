@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { TOOL_GLYPHS } from "../lib/toolGlyphs";
+import { TOOL_GLYPHS } from "@/lib/toolGlyphs";
 
 /* Port of the template's Pixel_Network_Integrations canvas: a dot grid of app logos
    that assemble from scattered pixels when the agent cursor links to them. */
@@ -72,7 +72,7 @@ type Px = { x: number; y: number; logo: boolean; sx: number; sy: number; s: numb
 type Node = { x: number; y: number; app: number; color: number; link: number; asm: number; on: boolean; px: Px[] };
 type Rect = { l: number; t: number; r: number; b: number };
 
-export default function NetworkIntegrations() {
+export default function ToolsNetwork() {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

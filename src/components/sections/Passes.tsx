@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import PixelHover from "./PixelHover";
-import { WordsAppear } from "./Reveal";
-import { PixelTarget } from "./StepIcons";
-import { attachTextMorph, cubicBezier } from "../lib/textMorph";
-import { prefersReducedMotion } from "../lib/motion";
-import { PASSES } from "../content";
+import PixelHover from "@/components/effects/PixelHover";
+import { WordsAppear } from "@/components/effects/Reveal";
+import { PixelTarget } from "@/components/icons/StepIcons";
+import { attachTextMorph, cubicBezier } from "@/lib/textMorph";
+import { prefersReducedMotion } from "@/lib/motion";
+import { PASSES } from "@/content/site";
 
 /* Monthly / Yearly switch on the Pro card. A click first stretches the pixel across
    the switch ("cover"), then 280ms later lands on the other state. */
@@ -121,7 +121,7 @@ function PlanCard({ plan, yearly, setYearly }: { plan: Plan; yearly: boolean; se
   );
 }
 
-export default function Pricing() {
+export default function Passes() {
   const [yearly, setYearly] = useState(false);
   const [p0, p1, p2] = PASSES.plans;
   const plans: Plan[] = [

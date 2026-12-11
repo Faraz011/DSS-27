@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import PixelHover from "./PixelHover";
-import { Logo, PixelArrow, PixelCaret, PixelMoon } from "./Icons";
-import { NAV, SITE } from "../content";
+import PixelHover from "@/components/effects/PixelHover";
+import { Logo, PixelArrow, PixelCaret, PixelMoon } from "@/components/icons/Icons";
+import { NAV, SITE } from "@/content/site";
 
 const ORANGE = "#e0492a";
 

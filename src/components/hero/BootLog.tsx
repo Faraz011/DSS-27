@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { easeInOutCubic, prefersReducedMotion, whenPreloaderDone } from "../lib/motion";
-import { BOOT_STEPS } from "../content";
+import { easeInOutCubic, prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
+import { BOOT_STEPS } from "@/content/site";
 
 const STEPS = BOOT_STEPS;
 

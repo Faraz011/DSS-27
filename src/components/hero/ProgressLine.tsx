@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { easeInOutCubic, pad3, prefersReducedMotion, whenPreloaderDone } from "../lib/motion";
+import { easeInOutCubic, pad3, prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
 
 /* Hero divider that fills 000% → 100% once the preloader has handed off. */
 export default function ProgressLine() {

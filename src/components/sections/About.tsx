@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import PixelAutomata from "./PixelAutomata";
-import ClientsCarousel from "./ClientsCarousel";
-import DebugTerminal from "./DebugTerminal";
-import { attachTextMorph, cubicBezier } from "../lib/textMorph";
-import { clamp, prefersReducedMotion } from "../lib/motion";
-import { PARTNERS, STATEMENT } from "../content";
+import PixelAutomata from "@/components/panels/PixelAutomata";
+import PartnerCarousel from "@/components/panels/PartnerCarousel";
+import DebugTerminal from "@/components/panels/DebugTerminal";
+import { attachTextMorph, cubicBezier } from "@/lib/textMorph";
+import { clamp, prefersReducedMotion } from "@/lib/motion";
+import { PARTNERS, STATEMENT } from "@/content/site";
 
 
 function TrustBy({ phase2 }: { phase2: boolean }) {
@@ -38,7 +38,7 @@ function TrustBy({ phase2 }: { phase2: boolean }) {
             </div>
           </div>
           <div className="trust-logos">
-            <ClientsCarousel />
+            <PartnerCarousel />
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@ function TrustBy({ phase2 }: { phase2: boolean }) {
 }
 
 /* Sticky "One Agent, / Infinite Leverage." stage, driven by scroll trigger blocks. */
-export default function Statement() {
+export default function About() {
   const t1 = useRef<HTMLParagraphElement>(null);
   const t2 = useRef<HTMLParagraphElement>(null);
   const trust = useRef<HTMLDivElement>(null);

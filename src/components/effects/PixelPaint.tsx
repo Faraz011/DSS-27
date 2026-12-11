@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "../lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
 
 /* Port of the template's Pixel Paint: moving the pointer over the block paints
    grid cells that reveal a dark layer with a multicoloured copy of the text;

@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { usePixelFill } from "../lib/usePixelFill";
+import { usePixelFill } from "@/hooks/usePixelFill";
 
 type Props = {
   as?: "a" | "button" | "div";

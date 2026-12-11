@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { clamp, easeInOutCubic, easeOutCubic, pad3, prefersReducedMotion, PRELOADER_DONE } from "../lib/motion";
-import { LOADER_LABEL } from "../content";
+import { clamp, easeInOutCubic, easeOutCubic, pad3, prefersReducedMotion, PRELOADER_DONE } from "@/lib/motion";
+import { LOADER_LABEL } from "@/content/site";
 
 /* Boot screen: flickering pixel grid, then the pixels collapse onto the hero line. */
 const CFG = {

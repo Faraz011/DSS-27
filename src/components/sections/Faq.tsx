@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import PixelHover from "./PixelHover";
-import { FAQS, FAQ_TITLE } from "../content";
+import PixelHover from "@/components/effects/PixelHover";
+import { FAQS, FAQ_TITLE } from "@/content/site";
 
 const QA = FAQS;
 

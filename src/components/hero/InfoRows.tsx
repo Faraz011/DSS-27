@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { prefersReducedMotion, whenPreloaderDone } from "../lib/motion";
-import { INFO_ROWS } from "../content";
+import { prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
+import { INFO_ROWS } from "@/content/site";
 
 const ROWS = INFO_ROWS;
 

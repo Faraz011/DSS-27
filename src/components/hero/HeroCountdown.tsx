@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HERO } from "../content";
+import { HERO } from "@/content/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

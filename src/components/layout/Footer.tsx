@@ -1,7 +1,7 @@
-import PixelHover from "./PixelHover";
-import PixelPaint from "./PixelPaint";
-import { PixelArrow } from "./Icons";
-import { FOOTER } from "../content";
+import PixelHover from "@/components/effects/PixelHover";
+import PixelPaint from "@/components/effects/PixelPaint";
+import { PixelArrow } from "@/components/icons/Icons";
+import { FOOTER } from "@/content/site";
 
 const PAGES = FOOTER.pages;
 const RESOURCES = FOOTER.resources;

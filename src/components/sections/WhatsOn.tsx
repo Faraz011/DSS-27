@@ -1,6 +1,6 @@
-import { DrawLine, FadeUp, WordsAppear } from "./Reveal";
-import AgentPlan from "./AgentPlan";
-import { WHATS_ON, WHATS_ON_TITLE } from "../content";
+import { DrawLine, FadeUp, WordsAppear } from "@/components/effects/Reveal";
+import AgentPlan from "@/components/panels/AgentPlan";
+import { WHATS_ON, WHATS_ON_TITLE } from "@/content/site";
 
 type Card = {
   n: string;
@@ -60,7 +60,7 @@ function Empty({ lines }: { lines: ("left" | "right" | "bottom")[] }) {
   );
 }
 
-export default function Features() {
+export default function WhatsOn() {
   const [c1, c2, c3, c4, c5, c6] = CARDS;
   return (
     <section className="features" id="whats-on">

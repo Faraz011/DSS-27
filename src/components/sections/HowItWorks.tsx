@@ -1,10 +1,10 @@
 import { useRef, type ReactNode, type RefObject } from "react";
-import { DrawLine, WordsAppear } from "./Reveal";
-import ScrollProgressBar from "./ScrollProgressBar";
-import { PixelHub, PixelRocket, PixelTarget } from "./StepIcons";
-import { useScrollTarget, type ScrollTarget } from "../lib/scrollTarget";
-import NetworkIntegrations from "./NetworkIntegrations";
-import { STEPS as STEP_COPY, STEPS_TITLE, TOOLS } from "../content";
+import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
+import ScrollProgressBar from "@/components/effects/ScrollProgressBar";
+import { PixelHub, PixelRocket, PixelTarget } from "@/components/icons/StepIcons";
+import { useScrollTarget, type ScrollTarget } from "@/lib/scrollTarget";
+import ToolsNetwork from "@/components/panels/ToolsNetwork";
+import { STEPS as STEP_COPY, STEPS_TITLE, TOOLS } from "@/content/site";
 
 function ScrollFx({ targets, className, children }: { targets: ScrollTarget[]; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -111,7 +111,7 @@ export default function HowItWorks() {
           </ScrollFx>
         </div>
         <ScrollFx className="st2-network" targets={[{ opacity: 0 }, { ref: agent, opacity: 1 }]}>
-          <NetworkIntegrations />
+          <ToolsNetwork />
         </ScrollFx>
         <p className="st2-sub" data-rich-text>{TOOLS.sub}</p>
         <div className="st2-triggers">
