@@ -1,0 +1,203 @@
+/* ---------- Footer ---------- */
+.ft {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: clip;
+}
+
+.ft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ft-hline {
+  width: 100%;
+  height: 1px;
+  flex: none;
+  background: var(--line);
+}
+
+.ft-vline {
+  width: 1px;
+  align-self: stretch;
+  flex: none;
+  background: var(--line);
+}
+
+.ft-wordmark {
+  position: relative;
+  display: flex;
+  padding: 36px 32px;
+  background: var(--ink);
+  overflow: clip;
+  container-type: inline-size;
+}
+
+.ft-word {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 600;
+  /* Sized so the wordmark spans the full width, like the template's fit-to-width text.
+     Re-measure if FOOTER.wordmark changes. */
+  font-size: 30.6cqw;
+  line-height: 1.2;
+  text-align: center;
+  white-space: pre;
+  color: var(--bg);
+}
+
+.pp-root {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1px;
+  right: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pp-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ft-main {
+  position: relative;
+  display: flex;
+  height: 304px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.ft-brand {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 44px;
+}
+
+.ft-tagline {
+  flex: 1 0 0;
+  padding: 0 32px;
+}
+
+.ft-tagline p {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.ft-contact {
+  display: flex;
+  height: 121px;
+  flex: none;
+}
+
+.ft-contact-cell {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 32px;
+}
+
+.ft-label,
+.ft-bottom p {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: pre;
+}
+
+.ft-body {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 15.04px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.ft-mail {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.16s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.ft-mail:hover {
+  color: #ed5637;
+}
+
+.ft-nav {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+}
+
+.ft-col {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ft-col-pages {
+  position: relative;
+}
+
+.ft-col-pages::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid var(--line);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ft-link {
+  height: 60px;
+  flex: none;
+  padding: 0 32px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.ft-link-contact {
+  color: #ed5637;
+}
+
+.ft-arrow {
+  margin-left: auto;
+}
+
+.ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px 32px;
+}

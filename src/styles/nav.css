@@ -1,0 +1,141 @@
+/* ---------- nav ---------- */
+
+.nav-fixed {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 9;
+  height: 60px;
+  transition: transform 0.7s cubic-bezier(0.12, 0.23, 0.5, 1);
+}
+
+.nav-spacer {
+  height: 60px;
+  flex: none;
+}
+
+.nav {
+  position: relative;
+  z-index: 5;
+  height: 60px;
+  background: var(--bg);
+  box-shadow: inset 1px 0 0 var(--line), inset -1px 0 0 var(--line);
+  flex: none;
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.nav-left {
+  width: calc(50% - 0.5px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 32px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  height: 16px;
+}
+
+.logo-mark {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+}
+
+.nav-theme {
+  height: 60px;
+  width: 61px;
+  border-left: 1px solid var(--line);
+}
+
+.nav-theme-btn {
+  width: 60px;
+  height: 60px;
+  justify-content: center;
+}
+
+.nav-sep {
+  width: 1px;
+  flex: none;
+  background: var(--line);
+}
+
+.nav-menu {
+  flex: 1;
+  display: flex;
+}
+
+.nav-item {
+  height: 60px;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nav-menu > .nav-item:nth-child(1) {
+  width: 115px;
+}
+
+.nav-dropdown {
+  position: relative;
+  width: 114px;
+  flex: none;
+}
+
+.nav-item-res {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 13px;
+}
+
+.nav-menu > .nav-item:nth-child(5),
+.nav-menu > .nav-item:nth-child(7) {
+  width: 115px;
+}
+
+.nav-contact {
+  flex: 1;
+  justify-content: flex-start;
+  padding: 0 40px 0 61px;
+  color: var(--orange);
+}
+
+.nav-contact-arrow {
+  margin-left: auto;
+}
+
+.nav-panel {
+  position: absolute;
+  top: 60px;
+  left: -1px;
+  width: 117px;
+  overflow: hidden;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  transition: height 0.3s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.nav-sub {
+  height: 48px;
+  padding: 0 20px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nav-hsep {
+  height: 1px;
+  background: var(--line);
+}

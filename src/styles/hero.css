@@ -1,0 +1,429 @@
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.hero-top {
+  height: 426px;
+  flex: none;
+  display: flex;
+}
+
+.headline-cell {
+  width: 50%;
+  padding: 0 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+h1 {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: 24px;
+  max-width: 480px;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.22px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ctas {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+}
+
+.cta {
+  height: 42px;
+  padding: 13px 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cta-primary {
+  background: var(--orange);
+  color: #fff;
+}
+
+.cta-secondary {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.cta-secondary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.terminal-cell {
+  width: 50%;
+  padding: 32px;
+}
+
+/* terminal */
+
+.terminal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.terminal-prompt {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.05em;
+  margin-left: 6px;
+  vertical-align: -0.2em;
+  box-sizing: border-box;
+  animation: pmt-blink 1s steps(1) infinite;
+}
+
+.terminal-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.terminal-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+.terminal-label {
+  position: absolute;
+  top: -4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  z-index: 2;
+  font-family: var(--mono);
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@keyframes pmt-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pmt-check {
+  0%, 49% { opacity: 0.45; }
+  50%, 100% { opacity: 0.12; }
+}
+
+/* progress line */
+
+.hero-line {
+  position: relative;
+  height: 1px;
+  flex: none;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-line-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+}
+
+.hero-line-fill {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.hero-line-pct {
+  position: absolute;
+  left: 32px;
+  bottom: calc(50% + 8px);
+  color: var(--orange);
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* bottom row */
+
+.hero-bottom {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.label-text {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: pre;
+}
+
+.intro-cell {
+  width: 50%;
+  padding: 24px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.boot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.boot-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boot[data-ready] .boot-row {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.boot-row[data-state="wait"] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.boot-row[data-state="active"] .boot-num {
+  color: var(--orange);
+}
+
+.boot-row[data-state="active"] .boot-label {
+  color: var(--ink);
+}
+
+.boot-cursor {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--yellow);
+  animation: boot-blink 0.8s steps(1) infinite;
+}
+
+@keyframes boot-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.info-cell {
+  width: 25%;
+  padding: 32px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-row {
+  display: flex;
+  gap: 8px;
+}
+
+.info[data-ready] .info-row {
+  transition: opacity 0.5s ease;
+}
+
+.info-row[data-state="wait"] {
+  opacity: 0;
+}
+
+.info-key {
+  width: 64px;
+}
+
+.info-val {
+  color: var(--ink);
+}
+
+.cue-cell {
+  width: 25%;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+/* ---------- hero: DSS additions ---------- */
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.hero-kicker-sq {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--orange);
+}
+
+.notebook-canvas {
+  display: block;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-stat-value,
+.countdown-value {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-value {
+  margin: 0;
+}
+
+.countdown {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.countdown p {
+  margin: 0;
+}
+
+.countdown-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  animation: boot-blink 1.6s steps(1) infinite;
+}
+
+.countdown-value {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.countdown-part {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.countdown-unit {
+  margin-left: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.countdown-sep {
+  margin: 0 6px;
+  color: var(--dots);
+}
+
+/* Short screens: keep the hero to its essentials. */
+@media (max-height: 820px) {
+  .hero-stats,
+  .countdown {
+    display: none;
+  }
+}
+
+.cue-arrow {
+  display: block;
+  animation: cue 0.7s cubic-bezier(0.44, 0, 0.56, 1) infinite alternate both;
+}
+
+@keyframes cue {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.15; transform: scale(1.2); }
+}
