@@ -1,0 +1,93 @@
+/* ---------- Statement 2 ---------- */
+.st2 {
+  position: relative;
+  z-index: 2;
+  height: 96vh;
+  min-height: 720px;
+  overflow: clip;
+  background: var(--bg);
+}
+
+.st2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.st2-intro {
+  position: absolute;
+  left: 32px;
+  top: 56px;
+  z-index: 1;
+  width: 660px;
+  display: flex;
+  flex-direction: column;
+}
+
+.st2-line {
+  max-width: 660px;
+}
+
+.st2-headline {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.st2-network {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.st2-sub {
+  position: absolute;
+  right: 32px;
+  bottom: 48px;
+  z-index: 1;
+  width: 320px;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 15.04px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.st2-triggers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 240px;
+  pointer-events: none;
+}
+
+.st2-shift {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 25vh);
+  width: 1px;
+  height: 50vh;
+}
+
+.st2-agent {
+  position: absolute;
+  left: 11px;
+  bottom: 0;
+  width: 1px;
+  height: 10vh;
+}
+
+.pricing-anchor {
+  height: 0;
+}

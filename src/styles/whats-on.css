@@ -1,0 +1,136 @@
+/* ---------- features ---------- */
+
+.features {
+  position: relative;
+  background: var(--bg);
+}
+
+.features::after {
+  /* framer-style border overlay: does not inset the content */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.features-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 32px 32px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+.features h2,
+.features h3,
+.features p {
+  margin: 0;
+}
+
+.section-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 500;
+  font-size: 54.08px;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.features-grid {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(50px, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.fcard,
+.fcell {
+  position: relative;
+  height: 100%;
+}
+
+.fcard-wide {
+  grid-column: span 2;
+}
+
+.fcard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 32px 24px;
+}
+
+.fcard-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fcard-index {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fcard-square {
+  width: 10px;
+  height: 10px;
+}
+
+.fcard-mono {
+  font-family: "Chivo Mono", monospace;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: pre;
+}
+
+.fcard-tag {
+  color: var(--dots);
+}
+
+.fcard-title {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.fcard-body {
+  max-width: 440px;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 15.04px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.features-video {
+  position: relative;
+  grid-column: span 2;
+  grid-row: span 4;
+  height: 100%;
+  overflow: clip;
+}
+
+.features-video-inner {
+  position: absolute;
+  inset: 48px;
+  width: auto;
+  height: auto;
+}

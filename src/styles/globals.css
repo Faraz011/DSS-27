@@ -1,0 +1,19 @@
+/* Global stylesheet, imported once by the root layout.
+   Order matters: later files can override earlier ones. */
+@import "./fonts.css";
+@import "./base.css";
+@import "./pixel-hover.css";
+@import "./nav.css";
+@import "./hero.css";
+@import "./preloader.css";
+@import "./about.css";
+@import "./whats-on.css";
+@import "./events.css";
+@import "./how-it-works.css";
+@import "./tools.css";
+@import "./passes.css";
+@import "./testimonials.css";
+@import "./call-to-action.css";
+@import "./faq.css";
+@import "./footer.css";
+@import "./panels.css";

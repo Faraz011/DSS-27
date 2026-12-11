@@ -1,0 +1,283 @@
+/* ---------- Live panels (replace the template videos) ---------- */
+/* .theme-video already gives position + clipping; don't override the grid cell's absolute inset. */
+.live-panel {
+  overflow: hidden;
+}
+
+.live-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.debug-prompt {
+  position: absolute;
+  left: 7%;
+  top: 3%;
+  margin: 0;
+  font-family: var(--mono);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ap-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-family: var(--mono);
+  color: var(--ink);
+  transition: opacity 0.2s linear;
+}
+
+.ap-prompt {
+  position: absolute;
+  left: 186px;
+  top: 80px;
+  width: 499px;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  white-space: pre;
+}
+
+.ap-mark {
+  color: var(--blue);
+}
+
+.ap-caret {
+  width: 8px;
+  height: 15px;
+  margin-left: -6px;
+  background: var(--lime);
+  animation: pmt-blink 1s steps(1) infinite;
+}
+
+.ap-send {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  transition: background 0.15s ease;
+}
+
+.ap-send.is-on {
+  background: var(--orange);
+}
+
+.ap-plan {
+  position: absolute;
+  left: 186px;
+  top: 145px;
+  width: 499px;
+  height: 129px;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ap-plan-head {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.ap-plan-title {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+}
+
+.ap-plan-status {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ap-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 14px;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ap-item.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.ap-check {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  box-shadow: inset 0 0 0 2px var(--yellow);
+  transition: background 0.2s ease;
+}
+
+.ap-item.is-active .ap-check {
+  animation: boot-blink 0.5s steps(1) infinite;
+}
+
+.ap-item.is-done .ap-check {
+  background: var(--lime);
+  box-shadow: inset 0 0 0 2px var(--lime);
+}
+
+.ap-item.is-done > span:last-child {
+  color: var(--muted);
+}
+
+.ap-num {
+  width: 16px;
+  font-size: 10px;
+  color: var(--dots);
+}
+
+.ap-links {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.ap-node {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  transition: color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.ap-node.is-done {
+  color: var(--c);
+}
+
+.ap-node.is-active {
+  color: var(--c);
+  box-shadow: inset 0 0 0 1px var(--c);
+  transform: scale(1.08);
+}
+
+.ap-node.is-review {
+  animation: ap-pulse 0.6s steps(2) infinite;
+}
+
+@keyframes ap-pulse {
+  50% { box-shadow: inset 0 0 0 1px var(--c); }
+}
+
+.ap-node-label {
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ap-slot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ap-cursor {
+  position: absolute;
+  z-index: 3;
+}
+
+.ap-dots {
+  position: absolute;
+  display: flex;
+  gap: 3px;
+}
+
+.ap-dots span {
+  width: 6px;
+  height: 6px;
+}
+
+.ap-steps {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 645px;
+  display: flex;
+  justify-content: center;
+}
+
+.ap-step-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ap-step {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ap-step-sq {
+  width: 22px;
+  height: 22px;
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+}
+
+.ap-step.is-past .ap-step-sq,
+.ap-step.is-now .ap-step-sq {
+  opacity: 1;
+}
+
+.ap-step-label {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ap-step.is-now .ap-step-label {
+  color: var(--ink);
+}
+
+.ap-step-arrow {
+  width: 41px;
+  margin-top: 3px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
