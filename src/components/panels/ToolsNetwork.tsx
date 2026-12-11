@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { TOOL_GLYPHS } from "@/lib/toolGlyphs";
 

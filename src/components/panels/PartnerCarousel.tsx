@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { usePixelFill } from "@/hooks/usePixelFill";
 import { PARTNERS } from "@/content/site";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement } from "react";
 
 /*

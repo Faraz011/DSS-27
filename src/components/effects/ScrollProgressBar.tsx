@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type RefObject } from "react";
 
 /* Port of the template's ScrollProgressBar: fills as the trigger element crosses

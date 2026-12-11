@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import PixelAutomata from "@/components/panels/PixelAutomata";
 import PartnerCarousel from "@/components/panels/PartnerCarousel";

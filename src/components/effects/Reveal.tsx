@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /* Framer-style "appear on view, once" helpers. */

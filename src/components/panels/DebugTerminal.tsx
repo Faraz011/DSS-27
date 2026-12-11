@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, seededRandom } from "@/lib/motion";
 import { DEBUG_TERMINAL as DT } from "@/content/site";

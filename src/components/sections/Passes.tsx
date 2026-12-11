@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import PixelHover from "@/components/effects/PixelHover";
 import { WordsAppear } from "@/components/effects/Reveal";

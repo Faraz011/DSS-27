@@ -1,9 +1,9 @@
+import Image from "next/image";
 import { WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
 import { TESTIMONIALS, TESTIMONIALS_TITLE } from "@/content/site";
 
-const img = (id: string) => `https://framerusercontent.com/images/${id}.png?width=1024&height=1024`;
-const srcSet = (id: string) => `https://framerusercontent.com/images/${id}.png?scale-down-to=512&width=1024&height=1024 512w, ${img(id)} 1024w`;
+const img = (id: string) => `https://framerusercontent.com/images/${id}.png`;
 
 // PLACEHOLDER photos: the template's demo portraits.
 const LOOK = [
@@ -27,7 +27,7 @@ export default function Testimonials() {
               <span className="testi-accent" style={{ background: t.accent }} />
               <LinesAppear text={t.quote} className="testi-quote" />
               <div className="testi-photo">
-                <img src={img(t.photo)} srcSet={srcSet(t.photo)} sizes="calc(33vw - 64px)" alt={t.alt} loading="lazy" />
+                <Image src={img(t.photo)} alt={t.alt} fill sizes="(max-width: 810px) 100vw, 33vw" />
               </div>
               <div className="testi-meta">
                 <p className="testi-name">{t.name}</p>

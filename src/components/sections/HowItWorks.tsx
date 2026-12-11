@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, type ReactNode, type RefObject } from "react";
 import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
 import ScrollProgressBar from "@/components/effects/ScrollProgressBar";

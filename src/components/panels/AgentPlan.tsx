@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { clamp, easeInOutCubic, prefersReducedMotion } from "@/lib/motion";
 import { AGENT_PLAN as AP } from "@/content/site";

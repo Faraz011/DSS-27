@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { easeInOutCubic, pad3, prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
 

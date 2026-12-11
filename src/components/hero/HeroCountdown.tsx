@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { HERO } from "@/content/site";
 
@@ -6,18 +8,22 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /* Live countdown to the summit start, in the hero's bottom-right cell. */
 export default function HeroCountdown() {
   const target = new Date(HERO.startsAt).getTime();
-  const [now, setNow] = useState(() => Date.now());
+  // null until mounted, so the server render and the first client render match.
+  const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    const tick = () => setNow(Date.now());
+    tick();
+    const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, []);
-  const left = Math.max(0, target - now);
+  const left = now === null ? 1 : Math.max(0, target - now);
   const s = Math.floor(left / 1000);
+  const show = (v: string) => (now === null ? "--" : v);
   const parts: [string, string][] = [
-    [String(Math.floor(s / 86400)).padStart(2, "0"), "D"],
-    [pad(Math.floor(s / 3600) % 24), "H"],
-    [pad(Math.floor(s / 60) % 60), "M"],
-    [pad(s % 60), "S"],
+    [show(String(Math.floor(s / 86400)).padStart(2, "0")), "D"],
+    [show(pad(Math.floor(s / 3600) % 24)), "H"],
+    [show(pad(Math.floor(s / 60) % 60)), "M"],
+    [show(pad(s % 60)), "S"],
   ];
   return (
     <div className="countdown">

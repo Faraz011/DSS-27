@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import PixelHover from "@/components/effects/PixelHover";
 import { FAQS, FAQ_TITLE } from "@/content/site";

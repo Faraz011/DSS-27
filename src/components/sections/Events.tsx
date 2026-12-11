@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import PixelBackdrop, { type BackdropProps } from "@/components/panels/PixelBackdrop";
 import PixelHover from "@/components/effects/PixelHover";

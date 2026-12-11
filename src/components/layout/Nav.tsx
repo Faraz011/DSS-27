@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import PixelHover from "@/components/effects/PixelHover";
 import { Logo, PixelArrow, PixelCaret, PixelMoon } from "@/components/icons/Icons";

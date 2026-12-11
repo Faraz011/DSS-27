@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
 import { INFO_ROWS } from "@/content/site";

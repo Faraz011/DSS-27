@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { easeInOutCubic, prefersReducedMotion, whenPreloaderDone } from "@/lib/motion";
 import { BOOT_STEPS } from "@/content/site";
