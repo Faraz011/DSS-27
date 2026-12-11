@@ -2287,6 +2287,140 @@ h1 {
   pointer-events: none;
 }
 
+/* ---------- FAQ ---------- */
+.faq {
+  position: relative;
+  display: flex;
+  background: var(--bg);
+}
+
+.faq-intro {
+  width: 40%;
+  flex: none;
+  padding: 44px 32px;
+}
+
+.faq-title {
+  max-width: 300px;
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.18;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.faq-questions {
+  position: relative;
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+.faq-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: clip;
+  padding-bottom: 0;
+  transition: padding-bottom 350ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  outline: none;
+}
+
+.faq-item.is-open {
+  padding-bottom: 32px;
+}
+
+.faq-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 1px dashed var(--line);
+  pointer-events: none;
+}
+
+.faq-item:focus-visible .faq-head {
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+
+.faq-head {
+  gap: 24px;
+  padding: 28px 32px;
+  width: 100%;
+  color: var(--ink);
+}
+
+.faq-head > .px-label {
+  flex: 1 0 0;
+  width: 1px;
+  white-space: normal;
+}
+
+.faq-q {
+  margin: 0;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-feature-settings: "blwf", "cv03", "cv04", "cv09", "cv11";
+  color: inherit;
+  text-wrap: balance;
+  user-select: none;
+}
+
+.faq-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 300ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.faq-bar-h,
+.faq-bar-v {
+  position: absolute;
+  background: var(--muted);
+}
+
+.faq-bar-h {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+}
+
+.faq-bar-v {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+}
+
+.faq-answer {
+  position: relative;
+  overflow: clip;
+  padding: 0 32px;
+  flex: none;
+  transition: height 350ms cubic-bezier(0.25, 0.1, 0.25, 1), padding-top 350ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.faq-answer-text {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 15.04px;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
 /* ---------- Live panels (replace the template videos) ---------- */
 /* .theme-video already gives position + clipping; don't override the grid cell's absolute inset. */
 .live-panel {
