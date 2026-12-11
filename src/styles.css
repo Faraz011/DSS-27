@@ -380,6 +380,79 @@ h1 {
   padding: 32px;
 }
 
+/* terminal */
+
+.terminal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.terminal-prompt {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.05em;
+  margin-left: 6px;
+  vertical-align: -0.2em;
+  box-sizing: border-box;
+  animation: pmt-blink 1s steps(1) infinite;
+}
+
+.terminal-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.terminal-inner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+.terminal-label {
+  position: absolute;
+  top: -4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+  z-index: 2;
+  font-family: var(--mono);
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@keyframes pmt-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pmt-check {
+  0%, 49% { opacity: 0.45; }
+  50%, 100% { opacity: 0.12; }
+}
+
 /* progress line */
 
 .hero-line {
