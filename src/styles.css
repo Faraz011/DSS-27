@@ -604,6 +604,118 @@ h1 {
   gap: 20px;
 }
 
+/* ---------- hero: DSS additions ---------- */
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.hero-kicker-sq {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--orange);
+}
+
+.notebook-canvas {
+  display: block;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-stat-value,
+.countdown-value {
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-value {
+  margin: 0;
+}
+
+.countdown {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.countdown p {
+  margin: 0;
+}
+
+.countdown-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countdown-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  animation: boot-blink 1.6s steps(1) infinite;
+}
+
+.countdown-value {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.countdown-part {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.countdown-unit {
+  margin-left: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.countdown-sep {
+  margin: 0 6px;
+  color: var(--dots);
+}
+
+/* Short screens: keep the hero to its essentials. */
+@media (max-height: 820px) {
+  .hero-stats,
+  .countdown {
+    display: none;
+  }
+}
+
+.cue-arrow {
+  display: block;
+  animation: cue 0.7s cubic-bezier(0.44, 0, 0.56, 1) infinite alternate both;
+}
+
+@keyframes cue {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.15; transform: scale(1.2); }
+}
+
 /* preloader tag */
 
 .preloader-tag {
