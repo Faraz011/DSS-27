@@ -286,3 +286,43 @@ h1 {
   background: var(--line);
 }
 
+/* preloader tag */
+
+.preloader-tag {
+  position: absolute;
+  left: 12px;
+  top: calc(50% - 40px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 15px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.preloader-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  animation: pfp-blink 0.8s steps(1) infinite;
+}
+
+@keyframes pfp-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue-arrow,
+  .terminal-cursor,
+  .boot-cursor,
+  .preloader-dot {
+    animation: none;
+  }
+}
+
