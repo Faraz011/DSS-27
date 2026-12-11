@@ -2099,6 +2099,130 @@ h1 {
   }
 }
 
+/* ---------- Testimonials ---------- */
+.testi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: clip;
+}
+
+.testi::after,
+.faq::after,
+.cta-sec::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.testi h2,
+.testi p,
+.faq h2,
+.faq h3,
+.faq p,
+.cta-sec h2,
+.cta-sec p,
+.ft p {
+  margin: 0;
+}
+
+.testi-head {
+  position: relative;
+  padding: 60px 32px 32px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.testi-cards {
+  display: flex;
+  align-items: stretch;
+}
+
+.testi-line {
+  width: 1px;
+  align-self: stretch;
+  flex: none;
+  background: var(--line);
+}
+
+.testi-card {
+  flex: 1 0 0;
+  width: 1px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 44px 32px 36px;
+  background: var(--bg);
+}
+
+.testi-accent {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.testi-quote {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.testi-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.3333;
+  flex: none;
+  overflow: hidden;
+}
+
+.testi-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.testi-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.testi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.testi-name {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.testi-role {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dots);
+}
+
 /* ---------- Live panels (replace the template videos) ---------- */
 /* .theme-video already gives position + clipping; don't override the grid cell's absolute inset. */
 .live-panel {
