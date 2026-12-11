@@ -756,6 +756,225 @@ h1 {
   }
 }
 
+/* ---------- statement ---------- */
+
+.statement {
+  position: relative;
+}
+
+.statement::before,
+.statement::after {
+  /* page grid lines at the frame edges */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.statement::before {
+  left: 0;
+}
+
+.statement::after {
+  right: 0;
+}
+
+.statement-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: visible;
+}
+
+.statement-automata {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1px;
+  right: 1px;
+}
+
+.statement-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: "Pixelify Sans", sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  pointer-events: none;
+}
+
+.statement-trust {
+  position: absolute;
+  left: -1px;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  transform-origin: 50% 50%;
+}
+
+.trust {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+
+.trust::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.trust-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: 1 0 0;
+  height: 97%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(50px, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.trust-left {
+  height: 100%;
+  padding-top: 1px;
+  background: var(--bg);
+  overflow: clip;
+}
+
+.theme-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: opacity 0.4s ease 1s;
+}
+
+.theme-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: screen;
+}
+
+.is-p1 .theme-video {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.trust-right {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--bg);
+}
+
+.trust-content {
+  position: relative;
+  flex: 1 0 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 32px;
+}
+
+.trust-text p {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.02;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.trust-text strong {
+  font-weight: 700;
+  color: #ed5637;
+}
+
+.is-p2 .trust-text {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.is-p1 .trust-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.is-p1 .trust-text {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 130%;
+  max-width: 800px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.trust-logos {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  transition: transform 1s cubic-bezier(0.44, 0, 0.56, 1) 0.8s;
+}
+
+.is-p1 .trust-logos {
+  transform: translateY(400px);
+  transition: transform 0.1s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.trust-borders {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.trust-borders-inner {
+  flex: 1 0 0;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: height 1s cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+.is-p1 .trust-borders-inner {
+  height: 0%;
+}
+
+.trust-col {
+  width: 1px;
+  height: 100%;
+  background: var(--line);
+}
+
 /* ---------- Live panels (replace the template videos) ---------- */
 /* .theme-video already gives position + clipping; don't override the grid cell's absolute inset. */
 .live-panel {
