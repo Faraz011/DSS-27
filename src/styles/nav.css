@@ -152,9 +152,12 @@
   padding: 0 13px;
 }
 
+.nav-menu > .nav-item:nth-child(1),
+.nav-menu > .nav-item:nth-child(3),
 .nav-menu > .nav-item:nth-child(5),
 .nav-menu > .nav-item:nth-child(7) {
   width: 115px;
+  flex: none;
 }
 
 .nav-contact {
@@ -213,6 +216,26 @@
   .nav-left {
     width: 100%;
     padding-left: 16px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-logo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sds-logo {
+    min-width: 0;
+  }
+
+  .sds-logo-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-left-actions {
+    flex: none;
   }
 
   .nav-mobile-toggle {
@@ -294,11 +317,32 @@
 }
 
 @media (max-width: 480px) {
+  .nav-left {
+    padding-left: 12px;
+  }
+
+  .sds-logo {
+    gap: 8px;
+  }
+
   .sds-logo-mark {
     height: 20px;
   }
 
   .sds-logo-text {
     font-size: 12px;
+  }
+
+  .nav-theme {
+    width: 48px;
+  }
+
+  .nav-theme-btn {
+    width: 48px;
+  }
+
+  .nav-mobile-btn {
+    padding: 0 12px;
+    gap: 8px;
   }
 }

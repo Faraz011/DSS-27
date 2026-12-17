@@ -46,7 +46,7 @@ export default function CallToAction() {
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 0.25,
           color: COLORS[i % COLORS.length],
-          settled: false,
+          alpha: 1,
         };
       });
 
@@ -100,27 +100,22 @@ export default function CallToAction() {
         }
         let active = 0;
         for (const p of parts) {
-          if (!p.settled) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.08;
-            p.vx *= 0.988;
-            p.rot += p.vrot;
-            if (p.vy >= 0 || p.y + p.size / 2 >= H - 3) {
-              p.vx = 0;
-              p.vy = 0;
-              p.vrot = 0;
-              p.settled = true;
-            } else {
-              active++;
-            }
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.vx *= 0.988;
+          p.rot += p.vrot;
+          if (p.vy >= 0 || p.y + p.size / 2 >= H - 3) {
+            p.alpha = Math.max(0, p.alpha - 0.035);
           }
+          if (p.alpha <= 0) continue;
+          active++;
           ctx.save();
           ctx.translate(Math.round(p.x), Math.round(p.y));
           ctx.rotate(p.rot);
-          ctx.globalAlpha = p.settled ? 0.85 : 1;
+          ctx.globalAlpha = p.alpha;
           ctx.shadowColor = p.color;
-          ctx.shadowBlur = p.settled ? 4 : 10;
+          ctx.shadowBlur = 10;
           ctx.fillStyle = p.color;
           ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
           ctx.restore();
@@ -138,7 +133,7 @@ export default function CallToAction() {
           burst();
         }
       },
-      { threshold: 0.95 }
+      { threshold: 0.6 }
     );
     io.observe(sec);
     return () => {

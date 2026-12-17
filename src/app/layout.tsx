@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import PageTransition from "@/components/layout/PageTransition";
+import SecretSignature from "@/components/layout/SecretSignature";
 import { SITE } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <PageTransition />
         {children}
+        <SecretSignature />
       </body>
     </html>
   );

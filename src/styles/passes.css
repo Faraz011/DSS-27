@@ -349,22 +349,25 @@
   .pricing-plans {
     flex-direction: column;
     height: auto;
+    gap: 16px;
+    padding: 0 16px 32px;
   }
 
   .plan-slot {
     width: 100%;
     flex: none;
     height: auto;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 2.5%, var(--bg));
   }
 
   .plan-line {
-    width: 100%;
-    height: 1px;
+    display: none;
   }
 
   .plan {
     height: auto;
-    padding: 28px 20px;
+    padding: 28px 22px;
   }
 
   .plan-price {

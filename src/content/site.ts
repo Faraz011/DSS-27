@@ -12,8 +12,8 @@ export const SITE = {
 /* ---------- Nav ---------- */
 export const NAV = {
   about: { label: "Home", href: "/" },
-  events: { label: "Events", sub: [{ label: "Hackathon", href: "/events/hack-and-forge" }, { label: "All Events", href: "/events" }] },
-  passes: { label: "Voices", href: "/voices" },
+  events: { label: "Events", href: "/#events" },
+  passes: { label: "Voices", href: "/#testimonials" },
   faqs: { label: "FAQs", href: "/#faqs" },
   register: { label: "Contact", href: "/contact" },
 };
@@ -36,13 +36,12 @@ export const REVEAL = {
   cue: "Scroll to enter",
 };
 
-/* The notebook inside the reveal's letters: three looping scenes. */
+/* The notebook inside the reveal's letters: two looping scenes. */
 export const HERO_NOTEBOOK = {
   columns: ["DAY", "TRACK", "EVENT", "SEATS", "STAGE"],
   scenes: [
     { prompt: "df = load('dss27_bit_mesra.csv')", done: "3 DAYS · 1,000+ BUILDERS" },
     { prompt: "summit.fit(tracks=['GenAI', 'ML', 'Data'])", done: "READY · APR 2027" },
-    { prompt: "kmeans(pillars, k=3).plot()", done: "TALKS · WORKSHOPS · HACKATHON" },
   ],
 };
 
@@ -355,7 +354,7 @@ export const FAQS: [string, string][] = [
 /* ---------- Footer ---------- */
 export const FOOTER = {
   wordmark: "DSS'27",
-  tagline: "AI-Generated Possibilities. Data Science Summit '27, by SDS BIT Mesra.",
+  tagline: "Data Science Summit '27, by SDS BIT Mesra.",
   email: "sds@bitmesra.ac.in",
   address: "BIT Mesra, Ranchi — Jharkhand, India",
   pages: [

@@ -48,8 +48,8 @@
   mask-image: linear-gradient(transparent, transparent);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-position: 50% 50%;
-  mask-position: 50% 50%;
+  -webkit-mask-position: 50% 22%;
+  mask-position: 50% 22%;
   -webkit-mask-size: 90% auto;
   mask-size: 90% auto;
 }
@@ -90,24 +90,27 @@
   grid-column: 1 / -1;
   justify-self: center;
   text-align: center;
+  margin-bottom: clamp(80px, 16vh, 150px);
 }
 
 .reveal-intro {
   margin-top: 0;
   margin-inline: auto;
-  max-width: 440px;
+  max-width: 620px;
   font-size: 18px;
 }
 
 .reveal-foot .ctas {
   pointer-events: auto;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .reveal-cue {
   grid-row: 3;
   grid-column: 2;
   justify-self: end;
+  align-self: end;
   color: var(--ink);
 }
 
@@ -143,6 +146,12 @@
 }
 
 @media (max-width: 700px) {
+  .reveal-media {
+    -webkit-mask-size: 94% auto;
+    mask-size: 94% auto;
+    -webkit-mask-position: 50% 24%;
+    mask-position: 50% 24%;
+  }
   .reveal-notebook {
     padding: 20px;
   }
@@ -157,6 +166,22 @@
   }
   .reveal-foot {
     grid-row: 4;
+    margin-bottom: 36px;
+  }
+  .reveal-intro {
+    font-size: 14px;
+    line-height: 1.45;
+    max-width: 320px;
+  }
+  .reveal-foot .ctas {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .reveal-foot .cta {
+    padding: 12px 16px;
+    font-size: 12px;
+    white-space: nowrap;
   }
   .reveal-cue {
     display: none;

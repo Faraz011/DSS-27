@@ -334,8 +334,8 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       const start = typeTime(sc);
       if (t < start) return;
       const local = t - start;
-      const run = sc === 0 ? drawRows(local) : sc === 1 ? drawFit(local) : drawClusters(local);
-      const hold = sc === 0 ? T.rowsHold : sc === 1 ? T.fitHold : T.clusterHold;
+      const run = sc === 0 ? drawRows(local) : drawFit(local);
+      const hold = sc === 0 ? T.rowsHold : T.fitHold;
       sceneEnd = start + run + hold;
       if (t > sceneEnd) {
         ctx!.globalAlpha = clamp((t - sceneEnd) / T.out);
@@ -357,19 +357,16 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
     let started = false;
     let lastTyped = -1;
     let lastScene = -1;
-    const SCENE_DUR = 4.2;
+    const SCENE_DUR = 5.8;
     const syncFromScroll = () => {
       const p = clamp(progress?.current ?? 0);
       let u = 0;
-      if (p < 0.28) {
+      if (p < 0.45) {
         sc = 0;
-        u = p / 0.28;
-      } else if (p < 0.72) {
-        sc = 1;
-        u = (p - 0.28) / 0.44;
+        u = p / 0.45;
       } else {
-        sc = 2;
-        u = p >= 1 ? 1 : (p - 0.72) / 0.28;
+        sc = 1;
+        u = p >= 1 ? 1 : (p - 0.45) / 0.55;
       }
       t = u * SCENE_DUR;
       if (sc !== lastScene) {
@@ -383,22 +380,33 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       }
       draw();
     };
-    if (progress) {
-      syncFromScroll();
-      window.addEventListener("scroll", syncFromScroll, { passive: true });
-      document.fonts?.ready.then(() => syncFromScroll());
-      return () => {
-        window.removeEventListener("scroll", syncFromScroll);
-        ro.disconnect();
-      };
-    }
+    const onScroll = () => {
+      if (progress && progress.current > 0) {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        syncFromScroll();
+      } else {
+        if (!raf && visible && started) {
+          last = 0;
+          raf = requestAnimationFrame(tick);
+        } else if (!raf) {
+          draw();
+        }
+      }
+    };
     const tick = (now: number) => {
       raf = 0;
+      if (progress && progress.current > 0) {
+        syncFromScroll();
+        return;
+      }
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
       t += dt;
       if (t > sceneEnd + T.out) {
-        sc = (sc + 1) % 3;
+        sc = (sc + 1) % NB.scenes.length;
         if (sc === 0) cyc = makeCycle(++seed);
         t = 0;
         sceneEnd = Infinity;
@@ -412,11 +420,13 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
       draw();
       if (visible) raf = requestAnimationFrame(tick);
     };
-    const redraw = () => {
-      if (!raf) draw();
-    };
+    if (progress) {
+      document.fonts?.ready.then(() => {
+        if (progress.current > 0) syncFromScroll();
+      });
+    }
     // The palette follows scroll, so repaint on scroll even when paused.
-    window.addEventListener("scroll", redraw, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && started && !raf) {
@@ -434,16 +444,16 @@ export default function HeroNotebook({ scale = 1, mix, progress }: Props) {
     return () => {
       cancel();
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", redraw);
+      window.removeEventListener("scroll", onScroll);
       io.disconnect();
       ro.disconnect();
     };
   }, [scale, mix, progress]);
 
-  const prompt = NB.scenes[scene].prompt;
+  const prompt = (NB.scenes[scene] ?? NB.scenes[0]).prompt;
   return (
     <div aria-hidden="true" className="terminal" style={{ gap: 20 * scale }}>
-      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: 18 * scale }}>
+      <div className="terminal-prompt" style={{ color: "var(--nb-ink, #f2f2f0)", fontSize: `clamp(12px, 3.6vw, ${18 * scale}px)` }}>
         <span style={{ color: ACCENT.blue }}>{"> "}</span>
         {reduced ? prompt : prompt.slice(0, typed)}
         <span className="terminal-cursor" style={{ background: ACCENT.lime, border: `${1.5 * scale}px solid var(--nb-ink, #f2f2f0)` }} />

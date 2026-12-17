@@ -435,27 +435,27 @@
   }
 
   .uc-case:nth-child(1) {
-    top: 126px;
+    top: 146px;
     z-index: 1;
-    min-height: 540px;
+    min-height: 682px;
   }
 
   .uc-case:nth-child(2) {
-    top: 180px;
+    top: 200px;
     z-index: 2;
-    min-height: 486px;
+    min-height: 628px;
   }
 
   .uc-case:nth-child(3) {
-    top: 234px;
+    top: 254px;
     z-index: 3;
-    min-height: 432px;
+    min-height: 574px;
   }
 
   .uc-case:nth-child(4) {
-    top: 288px;
+    top: 308px;
     z-index: 4;
-    min-height: 378px;
+    min-height: 520px;
   }
 
   .uc-case-head {
@@ -493,7 +493,8 @@
   .uc-value {
     font-size: 15px;
     line-height: 1.3;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
   }
 
   .uc-flow {

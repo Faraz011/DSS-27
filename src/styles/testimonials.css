@@ -367,14 +367,25 @@
     flex: 1 1 auto;
   }
 
-  .testi-marquee {
-  padding: 36px 0 28px;
-}
+  .testi-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 20px 0;
+  }
 
-.testi-card {
-    width: clamp(268px, 78vw, 320px);
-    padding: 24px 20px;
-    gap: 16px;
+  .testi-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testi-marquee {
+    padding: 24px 0 20px;
+  }
+
+  .testi-card {
+    width: clamp(248px, 72vw, 296px);
+    padding: 20px 18px;
+    gap: 14px;
   }
 
   .testi-quote {

@@ -11,7 +11,7 @@ const C = {
   caption: PARTNERS.caption,
   previousLabel: PARTNERS.previousLabel,
   perView: 4,
-  minCellWidth: 165,
+  minCellWidth: 120,
   rowHeight: 112,
   bg: "#0c0c0c",
   border: "#33332a",
@@ -72,7 +72,7 @@ function NavButton({ dir, onClick, enabled, style }: { dir: "left" | "right"; on
 export default function PartnerCarousel({ frameRight = true, scrollProgress }: { frameRight?: boolean; scrollProgress?: number }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
-  const activeList = PARTNERS.previous;
+  const activeList = PARTNERS.previous.filter((slot) => "domain" in slot && Boolean(slot.domain));
   const count = activeList.length;
   const per = width > 0 ? Math.max(1, Math.min(C.perView, count, Math.floor(width / Math.max(60, C.minCellWidth)))) : Math.min(C.perView, count);
   const loops = count > per;
@@ -232,28 +232,32 @@ export default function PartnerCarousel({ frameRight = true, scrollProgress }: {
           {C.label}
         </div>
         <div style={{ display: "flex", alignItems: "stretch" }}>
-          <div className="partner-tabs" role="tablist" aria-label="Sponsor views">
+          <div className="partner-tabs" role="tablist" aria-label="Partner views">
             <span className="partner-tab is-active" role="tab" aria-selected="true">
               <span style={{ width: 5, height: 5, background: "#e0492a", flex: "none" }} />
               <span>PARTNERS ({activeList.length})</span>
             </span>
           </div>
-          <NavButton dir="left" onClick={() => move(-per)} enabled={loops} style={btn} />
-          <NavButton dir="right" onClick={() => move(per)} enabled={loops} style={btn} />
         </div>
       </div>
-      <div ref={viewport} style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: "pan-y", cursor: loops ? "grab" : "default" }}>
+      <style>{`@keyframes partner-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }`}</style>
+      <div ref={viewport} style={{ position: "relative", width: "100%", overflow: "hidden", touchAction: "pan-y" }}>
         <div
-          onTransitionEnd={wrap}
           style={{
-            display: "flex",
-            transform: `translateX(-${offset}px)`,
-            transition: animate ? "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)" : "none",
+            transform: `translate3d(-${Math.min(1, Math.max(0, scrollProgress ?? 0)) * 180}px, 0, 0)`,
             willChange: "transform",
           }}
         >
-          {items.map((slot, i) => (
-            <div key={i} style={{ flex: `0 0 ${basis}`, display: "flex" }}>
+          <div
+            style={{
+              display: "flex",
+              width: "max-content",
+              animation: loops ? "partner-marquee 24s linear infinite" : "none",
+              willChange: "transform",
+            }}
+          >
+          {(loops ? [...activeList, ...activeList] : activeList).map((slot, i) => (
+            <div key={i} style={{ flex: `0 0 ${cell > 0 ? `${cell}px` : "165px"}`, display: "flex" }}>
               <div
                 style={{
                   flex: "1 1 auto",
@@ -271,32 +275,24 @@ export default function PartnerCarousel({ frameRight = true, scrollProgress }: {
                   textAlign: "center",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  {"domain" in slot && slot.domain ? (
-                    <img
-                      src={`https://www.google.com/s2/favicons?domain=${slot.domain}&sz=64`}
-                      alt=""
-                      width={16}
-                      height={16}
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                      style={{ width: 16, height: 16, objectFit: "contain", borderRadius: 2, flex: "none" }}
-                    />
-                  ) : (
-                    <span style={{ width: 6, height: 6, background: slot.dot, flex: "none" }} />
-                  )}
-                  <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.divider, whiteSpace: "nowrap" }}>
-                    {slot.tier}
-                  </span>
-                </div>
-                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "domain" in slot ? "#f2f2f0" : C.text, whiteSpace: "nowrap" }}>
+                <img
+                  src={`https://www.google.com/s2/favicons?domain=${slot.domain}&sz=128`}
+                  alt=""
+                  width={44}
+                  height={44}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                  style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 4, flex: "none" }}
+                />
+                <span style={{ fontFamily: MONO, fontSize: 12, fontWeight: 500, letterSpacing: "0.12em", textTransform: "uppercase", color: "#f2f2f0", whiteSpace: "nowrap" }}>
                   {slot.status}
                 </span>
               </div>
               <div style={{ flex: "0 0 1px", alignSelf: "stretch", boxSizing: "border-box", borderLeft: `1px dashed ${C.divider}`, pointerEvents: "none" }} />
             </div>
           ))}
+          </div>
         </div>
       </div>
       <div style={{ borderTop: LINE, padding: "11px 20px", fontFamily: MONO, fontSize: 10.5, fontWeight: 400, letterSpacing: "0.1em", lineHeight: "1.4em", textTransform: "uppercase", color: C.logo }}>
