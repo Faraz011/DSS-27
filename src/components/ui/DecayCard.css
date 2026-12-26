@@ -1,0 +1,69 @@
+.decay-card {
+  position: relative;
+  flex: none;
+  will-change: transform;
+}
+
+.decay-card--fixed {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  will-change: auto;
+}
+
+.decay-card__canvas {
+  position: absolute;
+  top: -12%;
+  left: -12%;
+  display: block;
+  width: 124%;
+  height: 124%;
+  pointer-events: none;
+}
+
+.decay-card--fixed .decay-card__canvas {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.decay-card__fallback {
+  position: absolute;
+  top: 8.33%;
+  left: 8.33%;
+  width: 83.33%;
+  height: 83.33%;
+  object-fit: cover;
+}
+
+.decay-card--fixed .decay-card__fallback {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.decay-card__content {
+  position: absolute;
+  right: 8.33%;
+  bottom: 8.33%;
+  left: 8.33%;
+  padding: 1.25rem;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.decay-card--fixed .decay-card__content {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.decay-card__content a,
+.decay-card__content button {
+  pointer-events: auto;
+}

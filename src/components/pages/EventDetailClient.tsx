@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import PixelHover from "@/components/effects/PixelHover";
-import { DrawLine, WordsAppear } from "@/components/effects/Reveal";
+import { WordsAppear } from "@/components/effects/Reveal";
 import LinesAppear from "@/components/effects/LinesAppear";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import type { EventDossier } from "@/lib/data/types";
 
 export default function EventDetailClient({ event }: { event: EventDossier }) {
@@ -27,72 +27,69 @@ export default function EventDetailClient({ event }: { event: EventDossier }) {
       <SmoothScroll />
       <Nav />
       <main className="page">
-        <section className="sub-hero">
-          <div className="sub-kicker">
-            <span className="sub-kicker-sq" style={{ background: event.accent }} aria-hidden="true" />
-            <span>
-              {event.num} {"//"} {event.tag}
-            </span>
-          </div>
-          <WordsAppear text={event.title.toUpperCase()} className="sub-title" />
-          <LinesAppear text={event.description} className="sub-lead" />
-          <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
-            <PixelHover href="/events" fill="#f2f2f0" hoverText="#0c0c0c" className="sub-filter-btn">
+        <section className="evd-hero">
+          <div className="evd-hero-top">
+            <PixelHover href="/events" fill="#f2f2f0" hoverText="#0c0c0c" className="evd-back-btn">
               ← ALL EVENTS
             </PixelHover>
+            <div className="evd-hero-badges">
+              <span className="evd-track-chip">
+                <span className="sub-filter-sq" style={{ background: event.accent }} aria-hidden="true" />
+                <span>
+                  {event.num} {"//"} {event.tag}
+                </span>
+              </span>
+              <span className="evd-status-chip" style={{ color: event.accent }}>
+                {event.status}
+              </span>
+            </div>
           </div>
+
+          <div className="evd-hero-main">
+            <WordsAppear text={event.title.toUpperCase()} className="sub-title evd-title" />
+            <LinesAppear text={event.description} className="sub-lead evd-lead" />
+          </div>
+
+          <dl className="evd-hero-specs" aria-label="Event specifications">
+            {event.specs.map((s) => (
+              <div key={s.label} className="evd-hero-spec">
+                <dt className="evp-spec-label">{s.label}</dt>
+                <dd className="evp-spec-val">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        <section className="cp-grid">
-          <div className="cp-info">
-            <div className="cp-cell">
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: event.accent }} aria-hidden="true" />
-                <span>EVENT SPECIFICATIONS</span>
-              </span>
-              <div className="evp-panel" style={{ marginTop: "12px" }}>
-                <div className="evp-panel-bar">
-                  <span>{event.panelLabel}</span>
-                  <span className="evp-panel-status">
-                    <span className="sub-filter-sq" style={{ background: event.accent }} aria-hidden="true" />
-                    <span>{event.status}</span>
-                  </span>
-                </div>
-                <div className="evp-specs">
-                  {event.specs.map((s) => (
-                    <div key={s.label} className="evp-spec">
-                      <span className="evp-spec-label">{s.label}</span>
-                      <span className="evp-spec-val">{s.value}</span>
-                    </div>
-                  ))}
-                </div>
+        <section className="evd-shell">
+          <div className="evd-left">
+            <SpotlightCard
+              theme="dark"
+              spotlightColor={event.accent}
+              intensity={0.18}
+              spotlightSize={300}
+              softness={0.74}
+              shape="circle"
+              borderGlow={0.85}
+              proximity={80}
+              smoothing={0.28}
+              grain={0.14}
+              flare
+              className="evd-poster-card"
+            >
+              <img
+                src="/images/event-poster-placeholder.jpg"
+                alt={`${event.title} poster`}
+                className="evd-poster-img"
+              />
+              <div className="evd-poster-vignette" aria-hidden="true" />
+              <div className="evd-poster-caption">
+                <span>{event.panelLabel}</span>
+                <span style={{ color: event.accent }}>{event.category}</span>
               </div>
-            </div>
-
-            <div className="cp-cell">
-              <DrawLine side="top" />
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#d8ff00" }} aria-hidden="true" />
-                <span>REGISTRATION STATUS</span>
-              </span>
-              <span className="cp-cell-val">
-                Open for DSS &apos;27 · BIT Mesra, Ranchi
-              </span>
-            </div>
-
-            <div className="cp-cell">
-              <DrawLine side="top" />
-              <span className="cp-cell-label">
-                <span className="sub-filter-sq" style={{ background: "#e0492a" }} aria-hidden="true" />
-                <span>NEED HELP?</span>
-              </span>
-              <Link href="/contact" className="cp-cell-val">
-                Contact SDS Organizing Desk →
-              </Link>
-            </div>
+            </SpotlightCard>
           </div>
 
-          <div className="cp-form-wrap">
+          <div className="cp-form-wrap evd-form-col">
             <form className="cp-console" onSubmit={handleRegister}>
               <div className="evp-panel-bar">
                 <span>REGISTER // {event.id.toUpperCase()}</span>
